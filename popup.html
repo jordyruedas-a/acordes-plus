@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acordes+</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <img class="logo" src="icons/96.png" alt="" width="36" height="36">
+      <div class="titulo">
+        <h1>Acordes+</h1>
+        <p>Edita y transpone acordes en Cifra Club</p>
+      </div>
+    </header>
+
+    <section class="opciones">
+      <label class="op">
+        <span class="txt"><b>Mostrar el panel</b><small>El cuadro de abajo a la derecha en cada canción</small></span>
+        <input type="checkbox" id="panel" role="switch">
+        <span class="track"><span class="knob"></span></span>
+      </label>
+      <label class="op">
+        <span class="txt"><b>Editar al hacer clic</b><small>Un clic en un acorde abre el editor</small></span>
+        <input type="checkbox" id="editar" role="switch">
+        <span class="track"><span class="knob"></span></span>
+      </label>
+    </section>
+
+    <section class="guardar">
+      <div class="etq">Guardar la canción abierta</div>
+      <div class="dos">
+        <button type="button" class="sec" data-cap="jpg">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>
+          Imagen JPG
+        </button>
+        <button type="button" class="sec" data-cap="pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          PDF
+        </button>
+      </div>
+      <p class="estado" id="estado" aria-live="polite">Solo el título y la cifra: sin anuncios, menús ni dirección.</p>
+    </section>
+
+    <section class="tips">
+      <div class="tip"><span class="k">Clic</span> en un acorde para cambiarlo (C → C#, Cm, C7, C/E…)</div>
+      <div class="tip"><span class="k">Alt + clic</span> usa el clic normal del sitio</div>
+      <div class="tip"><span class="k">Panel</span> transpone toda la canción con ♯ o ♭</div>
+    </section>
+
+    <button class="abrir" id="abrir" type="button">
+      Abrir Cifra Club
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+    </button>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

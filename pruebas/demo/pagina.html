@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Amazing Grace - John Newton (acordes) · página de ejemplo</title>
+<style>
+  body { margin: 0; background: #f4f4f6; font-family: system-ui, "Segoe UI", Roboto, sans-serif; color: #1c1c1f; }
+  header { background: #fff; border-bottom: 1px solid #e6e6ea; padding: 14px 32px; font-weight: 700; color: #6b6b73; letter-spacing: .02em; }
+  main { max-width: 920px; margin: 24px auto; background: #fff; border-radius: 18px; padding: 32px 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  h1 { margin: 0; font-size: 34px; }
+  h2 { margin: 4px 0 18px; font-size: 20px; color: #e65c00; font-weight: 600; }
+  .IERZz { font-size: 15px; margin-bottom: 14px; color: #555; }
+  .IERZz button { border: 0; background: none; color: #e65c00; font-weight: 700; font-size: 15px; padding: 0; }
+  pre { font-family: "Roboto Mono", "Cascadia Mono", Consolas, monospace; font-size: 15px; line-height: 1.55; margin: 0; }
+  pre b { color: #e65c00; }
+</style>
+</head>
+<body>
+<header>Página de ejemplo · misma estructura que una canción de Cifra Club</header>
+<main>
+  <h1>Amazing Grace</h1>
+  <h2>John Newton</h2>
+  <div class="IERZz"><span>Tono: </span><button type="button" data-anchor="--chord-tone">G</button></div>
+  <pre data-chord-content="true" id="cifra"></pre>
+</main>
+<script>
+  // Letra de dominio público (John Newton, 1779). Las líneas con acordes se convierten en <b data-chord-name>.
+  const cifra = `[Intro] G  C  G  D
+
+G              G7       C         G
+Amazing grace, how sweet the sound
+G                     Em    D
+That saved a wretch like me
+G               G7       C       G
+I once was lost, but now am found
+     Em      D        G
+Was blind, but now I see
+
+G                G7          C          G
+'Twas grace that taught my heart to fear
+G                  Em      D
+And grace my fears relieved
+G               G7       C       G
+How precious did that grace appear
+     Em      D       G
+The hour I first believed
+
+G               G7          C          G
+Through many dangers, toils and snares
+G                    Em     D
+I have already come
+G                  G7       C          G
+'Tis grace hath brought me safe thus far
+       Em        D        G
+And grace will lead me home`;
+  const pre = document.getElementById('cifra');
+  const esAcordes = (l) => l.trim() && l.replace(/\[[^\]]*\]/g, '').trim().split(/\s+/).every((t) => /^[A-G][#b]?(m|7|maj7|sus4|dim)?\d*(\/[A-G][#b]?)?$/.test(t));
+  let i = 0;
+  for (const bloque of cifra.split('\n\n')) {
+    const div = document.createElement('div'); div.className = 'kvMV';
+    bloque.split('\n').forEach((l) => {
+      if (esAcordes(l)) l.split(/(\s+)/).forEach((t) => {
+        if (/^[A-G]/.test(t)) { const b = document.createElement('b'); b.dataset.chordName = t; b.dataset.chordIndex = i++; b.textContent = t; div.appendChild(b); }
+        else div.appendChild(document.createTextNode(t));
+      }); else div.appendChild(document.createTextNode(l));
+      div.appendChild(document.createTextNode('\n'));
+    });
+    div.appendChild(document.createTextNode('\n'));
+    pre.appendChild(div);
+  }
+  // Cifra Club usa React; Acordes+ espera a que React termine. En esta página no hay React: se marca igual.
+  document.querySelectorAll('pre b, [data-anchor]').forEach((el) => { el['__reactFiber$demo'] = {}; });
+</script>
+</body>
+</html>

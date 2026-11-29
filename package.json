@@ -1,0 +1,17 @@
+{
+  "name": "acordes-plus",
+  "private": true,
+  "description": "Pruebas automáticas (Playwright en Chromium, Selenium en Firefox).",
+  "scripts": {
+    "prueba": "node pruebas/ui.js",
+    "prueba:movil": "node pruebas/ui.js \"\" movil",
+    "prueba:captura": "node pruebas/captura.js",
+    "prueba:firefox": "node pruebas/ff_captura.js",
+    "prueba:pdf": "node pruebas/t_pdf.js",
+    "prueba:logica": "node test-chord.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.0",
+    "selenium-webdriver": "^4.38.0"
+  }
+}

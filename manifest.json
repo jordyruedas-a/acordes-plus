@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "name": "Acordes+ para Cifra Club",
+  "version": "1.2.0",
+  "description": "Cambia cada acorde en Cifra Club (C a C#, Cm, C7, bajo), transpone la canción y la guarda como imagen JPG o PDF limpia, sin anuncios.",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "96": "icons/96.png",
+    "128": "icons/128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://cifraclub.com/*",
+        "*://*.cifraclub.com/*",
+        "*://cifraclub.com.br/*",
+        "*://*.cifraclub.com.br/*"
+      ],
+      "js": [
+        "hydration.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://cifraclub.com/*",
+        "*://*.cifraclub.com/*",
+        "*://cifraclub.com.br/*",
+        "*://*.cifraclub.com.br/*"
+      ],
+      "js": [
+        "chord.js",
+        "captura.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "acordes-plus@cifraclub.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
+  "action": {
+    "default_title": "Acordes+",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  }
+}

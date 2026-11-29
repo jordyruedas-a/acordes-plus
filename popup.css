@@ -1,0 +1,64 @@
+:root {
+  --acento: #ff6a13; --acento-2: #f2560f; --fondo: #ffffff; --capa: #f5f5f7; --capa-2: #e9e9ee;
+  --borde: rgba(0,0,0,.08); --texto: #1c1c1f; --suave: #6b6b73;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fondo: #1d1e22; --capa: #2a2b31; --capa-2: #3a3b42; --borde: rgba(255,255,255,.08); --texto: #f1f1f3; --suave: #a0a0aa; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--fondo); }
+body { font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--texto); -webkit-font-smoothing: antialiased; }
+.app { width: 300px; padding: 16px; display: grid; gap: 14px; }
+
+.top { display: flex; align-items: center; gap: 11px; }
+.logo { border-radius: 9px; flex: none; }
+h1 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+.titulo p { margin: 1px 0 0; color: var(--suave); font-size: 12px; }
+
+.opciones { display: grid; background: var(--capa); border-radius: 12px; overflow: hidden; }
+.op { display: flex; align-items: center; gap: 12px; padding: 11px 12px; cursor: pointer; position: relative; }
+.op + .op { border-top: 1px solid var(--borde); }
+.txt { flex: 1; display: grid; gap: 1px; }
+.txt b { font-weight: 600; }
+.txt small { color: var(--suave); font-size: 11.5px; }
+.op input { position: absolute; opacity: 0; pointer-events: none; }
+.track { width: 36px; height: 22px; border-radius: 99px; background: var(--capa-2); position: relative; flex: none; transition: background .2s; }
+.knob { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s cubic-bezier(.3,.7,.4,1); }
+.op input:checked + .track { background: var(--acento); }
+.op input:checked + .track .knob { transform: translateX(14px); }
+.op input:focus-visible + .track { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+.guardar { display: grid; gap: 7px; }
+.etq { font-size: 10.5px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--suave); }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sec { display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--borde); background: var(--capa);
+  color: var(--texto); border-radius: 10px; padding: 9px 8px; font: inherit; font-weight: 600; cursor: pointer; }
+.sec:hover { background: var(--capa-2); }
+.sec:disabled { opacity: .55; cursor: progress; }
+.sec:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.sec svg { width: 15px; height: 15px; fill: none; stroke: var(--acento); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.estado { margin: 0; font-size: 11.5px; color: var(--suave); }
+.estado.error { color: #d93025; }
+.estado.ok { color: #188038; }
+.pagina .sec { min-height: 46px; }
+.tips { display: grid; gap: 7px; font-size: 12px; color: var(--suave); }
+.tip { display: flex; gap: 8px; align-items: baseline; }
+.k { flex: none; font-size: 11px; font-weight: 650; color: var(--texto); background: var(--capa); border: 1px solid var(--borde);
+  border-radius: 6px; padding: 1px 6px; }
+
+.abrir { display: flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 10px; padding: 10px;
+  background: var(--acento); color: #fff; font: inherit; font-weight: 650; cursor: pointer; }
+.abrir:hover { background: var(--acento-2); }
+.abrir:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.abrir svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Firefox para Android abre el menú como página completa. */
+.pagina .app { width: auto; max-width: 480px; margin: 0 auto; padding: 22px 18px 32px; gap: 18px; }
+.pagina body, .pagina { font-size: 15px; }
+.pagina .op { padding: 14px; }
+.pagina .abrir { min-height: 48px; }
+/* sin animación hasta leer los ajustes (evita que el interruptor parpadee al abrir) */
+html:not(.listo) .track, html:not(.listo) .knob { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

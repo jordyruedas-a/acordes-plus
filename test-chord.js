@@ -1,0 +1,17 @@
+const C = require('./chord.js'); const assert = require('assert');
+const eq = (a, b) => assert.strictEqual(a, b);
+eq(C.format(C.parse('C#m7(b5)/G#')), 'C#m7(b5)/G#');
+eq(C.parse('C6/9').suffix, '6/9'); eq(C.parse('C6/9').bass, null);
+eq(C.parse('D/F#').bass.acc, '#');
+eq(C.transpose('C', 1, 'sharp'), 'C#'); eq(C.transpose('C', 1, 'flat'), 'Db');
+eq(C.transpose('Bb7', 2), 'C7'); eq(C.transpose('G/B', -1, 'flat'), 'Gb/Bb');
+eq(C.transpose('Em7', 1), 'Fm7'); eq(C.transpose('A', 3, 'auto'), 'C');
+const up = C.bumpAcc({ letter: 'C', acc: '' }, 1); eq(up.acc, '#');
+eq(C.bumpAcc({ letter: 'C', acc: '' }, -1).acc, 'b');
+eq(C.noteStr(C.enharmonic({ letter: 'C', acc: '#' })), 'Db');
+eq(C.noteStr(C.enharmonic({ letter: 'C', acc: 'b' })), 'B');
+eq(C.noteStr(C.enharmonic({ letter: 'E', acc: '#' })), 'F');
+eq(C.noteStr(C.enharmonic({ letter: 'F', acc: '' })), 'E#');
+eq(C.interval('G', 'G#'), 1); eq(C.interval('G', 'F'), -2);
+eq(C.toggleMinor(''), 'm'); eq(C.toggleMinor('m7'), '7'); eq(C.toggleMinor('maj7'), 'mmaj7'); eq(C.toggleMinor('dim'), 'm');
+console.log('chord.js: todas las pruebas pasan');
