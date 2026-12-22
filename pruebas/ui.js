@@ -1,11 +1,12 @@
 // Prueba la interfaz de Acordes+ en Cifra Club: escritorio y teléfono (pantalla angosta táctil).
-const { chromium } = require('playwright');
+const { chromium } = require(process.env.USERPROFILE + '/.claude/skills/playwright-skill/node_modules/playwright');
 const path = require('path');
 const EXT = path.resolve(__dirname, '..');
 const URL = process.argv[2] || 'https://www.cifraclub.com.br/legiao-urbana/tempo-perdido/';
 const movil = process.argv[3] === 'movil';
 (async () => {
-  const opts = { headless: false, executablePath: process.env.CHROMIUM || undefined, args: ['--disable-extensions-except=' + EXT, '--load-extension=' + EXT] };
+  const exe = path.join(process.env.LOCALAPPDATA, 'ms-playwright/chromium-1255/chrome-win64/chrome.exe');
+  const opts = { headless: false, executablePath: exe, args: ['--disable-extensions-except=' + EXT, '--load-extension=' + EXT] };
   if (movil) Object.assign(opts, { viewport: { width: 390, height: 800 }, isMobile: false, hasTouch: true, deviceScaleFactor: 2,
     userAgent: 'Mozilla/5.0 (Android 14; Mobile; rv:145.0) Gecko/145.0 Firefox/145.0' });
   else opts.viewport = { width: 1300, height: 850 };

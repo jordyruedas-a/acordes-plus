@@ -1,11 +1,12 @@
 // Prueba "Guardar canción" (JPG y PDF) en Chromium: desde el panel, desde el menú y con acordes editados.
-const { chromium } = require('playwright');
+const { chromium } = require(process.env.USERPROFILE + '/.claude/skills/playwright-skill/node_modules/playwright');
 const path = require('path');
 const EXT = path.resolve(__dirname, '..');
 const SAL = path.join(__dirname, 'salida');
 const CANCIONES = [['sumergeme', 'https://www.cifraclub.com/jesus-adrian-romero/sumergeme/'], ['tempo', 'https://www.cifraclub.com.br/legiao-urbana/tempo-perdido/']];
 (async () => {
-  const ctx = await chromium.launchPersistentContext(path.join(__dirname, 'perfil-captura'), { headless: false, executablePath: process.env.CHROMIUM || undefined, acceptDownloads: true,
+  const exe = path.join(process.env.LOCALAPPDATA, 'ms-playwright/chromium-1255/chrome-win64/chrome.exe');
+  const ctx = await chromium.launchPersistentContext(path.join(__dirname, 'perfil-captura'), { headless: false, executablePath: exe, acceptDownloads: true,
     viewport: { width: 1300, height: 900 }, args: ['--disable-extensions-except=' + EXT, '--load-extension=' + EXT] });
   const page = ctx.pages()[0] || await ctx.newPage();
   const errores = []; page.on('pageerror', e => errores.push(e.message));

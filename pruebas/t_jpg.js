@@ -1,7 +1,8 @@
-const { chromium } = require('playwright');
+const { chromium } = require(process.env.USERPROFILE + '/.claude/skills/playwright-skill/node_modules/playwright');
 const path = require('path'); const fs = require('fs');
 (async () => {
-  const b = await chromium.launch({ headless: true });
+  const exe = path.join(process.env.LOCALAPPDATA, 'ms-playwright/chromium-1255/chrome-win64/chrome.exe');
+  const b = await chromium.launch({ headless: true, executablePath: exe });
   const p = await b.newPage();
   await p.setContent('<html><body></body></html>');
   await p.addScriptTag({ path: path.resolve(__dirname, '../captura.js') });

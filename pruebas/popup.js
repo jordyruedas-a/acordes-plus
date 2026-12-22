@@ -1,9 +1,10 @@
 // Prueba el botón de la extensión: ocultar el panel y desactivar "editar al hacer clic" desde el menú.
-const { chromium } = require('playwright');
+const { chromium } = require(process.env.USERPROFILE + '/.claude/skills/playwright-skill/node_modules/playwright');
 const path = require('path');
 const EXT = path.resolve(__dirname, '..');
 (async () => {
-  const ctx = await chromium.launchPersistentContext(path.join(__dirname, 'perfil-popup'), { headless: false,
+  const exe = path.join(process.env.LOCALAPPDATA, 'ms-playwright/chromium-1255/chrome-win64/chrome.exe');
+  const ctx = await chromium.launchPersistentContext(path.join(__dirname, 'perfil-popup'), { headless: false, executablePath: exe,
     viewport: { width: 1300, height: 850 }, args: ['--disable-extensions-except=' + EXT, '--load-extension=' + EXT] });
   const page = ctx.pages()[0] || await ctx.newPage();
   await page.goto('https://www.cifraclub.com.br/legiao-urbana/tempo-perdido/', { waitUntil: 'domcontentloaded' });
