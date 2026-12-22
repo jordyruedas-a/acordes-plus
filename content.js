@@ -136,7 +136,7 @@
     .badge.on { display: inline-flex; }
     .tog { width: 16px; height: 16px; color: var(--suave); transition: transform .2s ease; flex: none; }
     .panel.collapsed .tog { transform: rotate(180deg); }
-    .body { padding: 2px 12px 12px; display: grid; gap: 12px; }
+    .body { padding: 2px 12px 12px; display: grid; gap: 12px; max-height: calc(100vh - 80px); overflow: auto; overscroll-behavior: contain; }
     .lbl { font-size: 10.5px; color: var(--suave); text-transform: uppercase; letter-spacing: .07em; font-weight: 650; margin-bottom: 6px; }
 
     .sw { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; padding: 9px 10px;
@@ -364,8 +364,8 @@
     if (t.dataset.pref) { state.pref = t.dataset.pref; save(); updatePanel(); return; }
     if (t.dataset.cap) { guardarCaptura(t.dataset.cap); return; }
     if (t.dataset.g) {
-      const semis = +t.dataset.g;
-      chords().forEach((b) => setChord(b, C.transpose(display(b), semis, state.pref)));
+      transponerTodo(+t.dataset.g, true);
+      return;
     } else if (t.dataset.all === 'enh') {
       chords().forEach((b) => {
         const ch = C.parse(display(b)); if (!ch || !ch.acc) return;
@@ -379,6 +379,56 @@
       state.overrides = {};
     } else return;
     save(); reconcile();
+  }
+
+  function transponerTodo(semis, guardarYa) {
+    if (!semis) return;
+    chords().forEach((b) => setChord(b, C.transpose(display(b), semis, state.pref)));
+    if (guardarYa !== false) { save(); reconcile(); }
+  }
+
+  // ---------- Audio del video (el motor vive en el iframe de YouTube: audio.js) ----------
+  // Los controles están en el menú del ícono de la extensión (popup.js); aquí solo se hace de puente.
+  const YT_ORIGEN = /^https:\/\/(www\.)?youtube(-nocookie)?\.com$/;
+  let ytConocido = null;
+  let audioEstado = { video: false, analizando: false, anuncio: false };
+  function iframeVideo() {
+    return document.querySelector('iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"]');
+  }
+  function enviarAudio(m) {
+    const f = iframeVideo();
+    if (!f || !f.contentWindow) { audioEstado = { video: false, analizando: false, anuncio: false }; return; }
+    try { f.contentWindow.postMessage(Object.assign({ ccxAudio: 'orden' }, m), new URL(f.src).origin); } catch (e) { /* */ }
+  }
+  window.addEventListener('message', (ev) => {
+    const m = ev.data;
+    if (!m || m.ccxAudio !== 'estado' || !YT_ORIGEN.test(ev.origin)) return;
+    const f = iframeVideo();
+    if (!f || ev.source !== f.contentWindow) return;
+    audioEstado = m.estado || {};
+  });
+  // Cada vez que aparece un video nuevo se le mandan los ajustes guardados de la canción.
+  setInterval(() => {
+    const f = iframeVideo();
+    if (!f) { ytConocido = null; audioEstado = { video: false, analizando: false, anuncio: false }; return; }
+    if (f !== ytConocido || f.src !== ytConocido.__ccxSrc) {
+      ytConocido = f; f.__ccxSrc = f.src;
+      const a = state.audio || {};
+      enviarAudio({ cmd: 'config', semis: a.semis || 0, rate: a.rate || 1 });
+    } else enviarAudio({ cmd: 'estado' });
+  }, 1000);
+  // Órdenes del menú de la extensión.
+  function ordenAudio(m) {
+    if (m.accion === 'transponer') transponerTodo(+m.semis || 0);
+    else if (m.accion === 'sigue') { settings.audioSigue = !!m.valor; saveSettings(); }
+    else if (m.accion === 'guardar') { state.audio = { semis: +m.semis || 0, rate: +m.rate || 1 }; save(); }
+    if (m.cmd && m.cmd !== 'estado') {
+      enviarAudio({ cmd: m.cmd, semis: m.semis, rate: m.rate });
+      // el iframe contesta en el siguiente ciclo: mientras, el menú ve ya el valor nuevo
+      if (m.cmd === 'tono') audioEstado = Object.assign({}, audioEstado, { semis: +m.semis || 0 });
+      if (m.cmd === 'velocidad') audioEstado = Object.assign({}, audioEstado, { rate: +m.rate || 1 });
+    }
+    return { sitio: 'cifra', estado: audioEstado, tonoCifra: tonoActual(), sigue: !!settings.audioSigue, cifra: chords().length > 0, iframe: !!iframeVideo() };
   }
 
   // ---------- Guardar como imagen o PDF ----------
@@ -516,6 +566,7 @@
   // Guardar desde el botón de la extensión.
   try {
     (typeof chrome !== 'undefined' && chrome.runtime ? chrome.runtime : browser.runtime).onMessage.addListener((m, _s, responder) => {
+      if (m && m.tipo === 'ccx-audio') { responder(ordenAudio(m)); return false; }
       if (!m || m.tipo !== 'ccx-captura') return false;
       if (!chords().length) { responder({ error: 'Esta página no tiene una cifra' }); return false; }
       guardarCaptura(m.formato === 'pdf' ? 'pdf' : 'jpg').then(responder);
