@@ -3,6 +3,27 @@
 Extensión para Chrome y Firefox. Cambia cualquier acorde de una cifra en cifraclub.com / cifraclub.com.br,
 no solo por medios tonos: C → C#, Cb, Cm, C#m, C7, C/E, etc.
 
+
+<!-- demo -->
+<p align="center"><img src="docs/portada.png" alt="Acordes+ para Cifra Club" width="720"></p>
+
+## Así se ve
+
+<p align="center"><img src="docs/demo.gif" alt="Demostración: editar y transponer acordes" width="720"></p>
+
+*Demostración (también en [`docs/demo.mp4`](docs/demo.mp4)): clic en un acorde, cámbialo, y transpón toda la canción desde el panel.*
+
+| Editor de un acorde | Panel de transposición |
+|---|---|
+| <img src="docs/editor.png" alt="Editor de acorde con nota, tipo y bajo"> | <img src="docs/panel.png" alt="Panel Acordes+ para transponer"> |
+| **Menú de la extensión** | **Canción lista para guardar** |
+| <img src="docs/menu.png" alt="Menú de la extensión" width="300"> | <img src="docs/pagina.png" alt="Cifra con los acordes cambiados"> |
+
+La canción se puede guardar como imagen **JPG** o **PDF** con tus acordes ya modificados:
+
+<img src="docs/ejemplo.jpg" alt="Cifra exportada en JPG" width="360">
+<!-- /demo -->
+
 ## Uso
 
 - **Clic en un acorde** abre el editor:
