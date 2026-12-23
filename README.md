@@ -73,3 +73,49 @@ regresa a **Ajustes** → **Instalar complemento desde archivo** → elige el `.
 - `audio-ui.js`: controles de audio que dibuja el menú. `pitch-core.js`: cambio de tono (AudioWorklet).
 - `pruebas/t_popup_audio.js` (Chrome: `youtube` o `cifra`, opcional `movil`) y `pruebas/ff_popup_audio.js` (Firefox): audio desde el menú.
   `pruebas/t_pitch.js`: prueba del pitch sin navegador.
+
+<!-- instalador -->
+## Instalación en una PC nueva (sin Claude ni nada previo)
+
+1. Descarga el repositorio (`Code` → `Download ZIP`, descomprime) o clónalo con `git clone`.
+2. Haz doble clic en **`Instalar.bat`**.
+3. Espera a que termine: prepara el entorno (Python/Node y librerías si hacen falta) y deja el proyecto listo para usarse.
+
+Si algo falla, el instalador copia solo un **diagnóstico** al portapapeles (versión, sistema y registro de la instalación, sin datos personales). Pégalo en el chat para que te ayuden. El registro completo queda en `instalacion.log`.
+
+Requisitos: Windows 10/11 con internet. Todo lo demás lo instala el propio `Instalar.bat` (usa `winget`).
+
+<!-- readme-completo -->
+
+## Requisitos
+
+- Windows 10 u 11 con conexión a internet (para la primera instalación).
+- Chrome, Edge, Brave u Opera (o Firefox) para cargar la extensión.
+
+## Cómo funciona (diagrama)
+
+```mermaid
+flowchart LR
+  A[Pagina Cifra Club] --> B[content.js lee acordes]
+  B --> C[chord.js transpone/edita]
+  C --> D[Interfaz en la pagina]
+  E[audio.js + pitch-core.js] --> D
+```
+
+## Pruebas
+
+`npm run prueba` (UI), `npm run prueba:movil`, `npm run prueba:captura`, `npm run prueba:firefox` (requieren `npm install` y Playwright).
+
+## Solución de problemas
+
+- Si `Instalar.bat` falla, pega en el chat el diagnóstico que quedó en el portapapeles (o abre `instalacion.log`).
+- Vuelve a ejecutar `Instalar.bat`: es seguro repetirlo, no duplica nada.
+- Si Cifra Club cambia su HTML, revisa `hydration.js` y los selectores de `content.js`.
+
+## Diagnóstico
+
+El instalador guarda un registro en `instalacion.log` (versión de Windows, pasos y errores) y, si algo falla, lo copia al portapapeles listo para pegar. No incluye contraseñas ni datos personales.
+
+## Licencia
+
+MIT, ver [`LICENSE`](LICENSE).
